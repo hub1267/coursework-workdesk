@@ -1,0 +1,3 @@
+# Индексы
+
+Уникальны email, token_hash, number, inventory_number, name каждого справочника. expires_at имеет TTL 0. Для проверки и удаления сессий есть user_id. Составные индексы author_id, assignee_id или status вместе с created_at ускоряют очереди с сортировкой. Для активов есть assigned_user_id + created_at. Оба потока карточки индексируют ticket_id + created_at. Аудит использует created_at и пары actor_id, entity_type или action с датой. Направление обхода можно менять. Поиск подстроки без точного префикса может просматривать коллекцию. Полный состав указан в Indexes файла migration001.go.
