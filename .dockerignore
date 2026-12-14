@@ -1,0 +1,10 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules
+frontend/dist
+frontend/test-results
+!docs/
+docs/**
+!docs/api/
+!docs/api/openapi.yaml

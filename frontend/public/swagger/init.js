@@ -1,0 +1,1 @@
+SwaggerUIBundle({url:'openapi.yaml',dom_id:'#api',validatorUrl:null,requestInterceptor:async r=>{if(!['GET','HEAD'].includes(r.method)){r.headers['X-CSRF-Token']=(await (await fetch('/api/v1/auth/csrf')).json()).token}return r}})
