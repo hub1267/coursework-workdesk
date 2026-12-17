@@ -54,8 +54,8 @@ cat .demo-password
 
 [Инструкция преподавателя](https://github.com/softboxdev/web_development_course/blob/main/course_project_instructions.md) · [ТЗ](docs/requirements/technical-specification.md) · [Права](docs/requirements/access-matrix.md) · [Архитектура](docs/architecture/overview.md) · [Модель](docs/database/data-model.md) · [Прототипы](docs/design/wireframes/screens.md) · [OpenAPI](docs/api/openapi.yaml) · [Postman](docs/api/postman-collection.json).
 
-[Записка DOCX](docs/report/Workdesk.docx) · [PDF](docs/report/Workdesk.pdf) · [Markdown](docs/report/Workdesk.md) · [Презентация](docs/defense/Workdesk.pptx) · [Речь](docs/defense/speech.md) · [Показ](docs/defense/demo.md) · [Вопросы](docs/defense/questions.md).
+[Записка DOCX](docs/report/Workdesk.docx) · [PDF](docs/report/Workdesk.pdf) · [Титульный лист](docs/report/Титульный%20лист.docx) · [Markdown](docs/report/Workdesk.md) · [Презентация](docs/defense/Workdesk.pptx) · [Речь](docs/defense/speech.md) · [Показ](docs/defense/demo.md) · [Вопросы](docs/defense/questions.md).
 
-Заполните титульный лист и задание, сверьте оформление с методичкой и обновите поле содержания в Word. Для повторной генерации из Markdown нужны Python 3.10+, python-docx, Pillow, LibreOffice и pdftotext. Последовательность из корня — python3 scripts/diagrams.py (Graphviz), python3 scripts/api.py и python3 scripts/report.py. Генератор записки заменяет DOCX и PDF, поэтому изменения исходного текста вносите в Markdown.
+Перед сдачей сверьте оформление с методичкой и обновите поле содержания в Word. Для повторной генерации из Markdown нужны Python 3.10+, python-docx, Pillow, LibreOffice и pdftotext. Последовательность из корня — python3 scripts/diagrams.py (Graphviz), python3 scripts/api.py и python3 scripts/report.py. Генератор записки заменяет оба файла DOCX и PDF, поэтому изменения исходного текста вносите в Markdown.
 
-По инструкции преподавателя к сдаче нужна ссылка на GitHub с кодом и отчётом. Формат темы письма — ФИО_НАИМЕНОВАНИЕГРУППЫ_НАИМЕНОВАНИЕРАБОТЫ. Внешняя публикация и отправка письма не выполнялись.
+Для сдачи отправьте преподавателю [ссылку на репозиторий с кодом и отчётом](https://github.com/hub1267/coursework-workdesk). Формат темы письма — ФИО_НАИМЕНОВАНИЕГРУППЫ_НАИМЕНОВАНИЕРАБОТЫ.

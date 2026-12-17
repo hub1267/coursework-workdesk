@@ -19,25 +19,73 @@ def field(p,typ,code=None):
     if code:
         x=OxmlElement('w:instrText');x.set(qn('xml:space'),'preserve');x.text=' '+code+' ';p.add_run()._r.append(x)
         field(p,'separate')
+def add_cover(d, content):
+    """Match the college letterhead using the template margins."""
+    section = d.sections[0]
+    section.header_distance = Cm(1.25)
+    section.left_margin = section.right_margin = Cm(2)
+    hp = section.header.paragraphs[0]
+    hp.alignment = 1
+    hp.style = 'Normal'
+    hp.paragraph_format.line_spacing = 1
+    hp.paragraph_format.space_after = Pt(0)
+    field(hp,'begin','PAGE')
+    field(hp,'end')
+    logo, speciality, title, author, group, student, reviewer, teacher, city = content
+    def line(text='', *, align=0, size=14, top=0, left=0, spacing=1.5, bold=False, italic=False):
+        p = d.add_paragraph()
+        p.alignment = align
+        fmt = p.paragraph_format
+        fmt.left_indent = Cm(left)
+        fmt.space_before = Pt(top)
+        fmt.space_after = Pt(0)
+        fmt.line_spacing = spacing
+        run = p.add_run(text)
+        run.font.size = Pt(size)
+        run.bold = bold
+        run.italic = italic
+        return p
+    name, file = re.fullmatch(r'!\[(.+)\]\((.+)\)',logo).groups()
+    img = line(spacing=1.05).add_run().add_picture(str(base/file), width=5917565, height=1087120)
+    img._inline.docPr.set('descr',name)
+    line(speciality, spacing=1.15, bold=True, italic=True, top=7)
+    line(title.removeprefix('# '), align=1, size=18, top=111, bold=True)
+    line(author, left=10.5, top=56)
+    label, value = group.rsplit(' ',1)
+    line(label+' ', left=10.5).add_run(value).bold = True
+    surname, first, patronymic = student.rsplit(" ", 2)
+    p = line(f"{surname}\n{first} {patronymic}", left=11.5)
+    p.paragraph_format.first_line_indent = Cm(-1)
+    line(reviewer, left=10.5, top=24)
+    line(teacher, align=2, spacing=1.15, top=2)
+    line(city, align=1, spacing=1, top=70)
+
 def build(pages):
     d=Document()
-    s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.left_margin=Cm(3);s.right_margin=Cm(1.5);s.top_margin=s.bottom_margin=Cm(2)
-    s.different_first_page_header_footer=True
-    fp=s.footer.paragraphs[0];fp.alignment=1;field(fp,'begin','PAGE');field(fp,'end')
+    s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.top_margin=s.bottom_margin=Cm(2)
     for st,size in [('Normal',14),('Heading 1',16),('Heading 2',14)]:
         f=d.styles[st];f.font.name='Times New Roman';f.font.size=Pt(size);f.font.color.rgb=RGBColor.from_string('000000')
         f.paragraph_format.space_before=Pt(0);f.paragraph_format.space_after=Pt(5 if st=='Normal' else 10);f.paragraph_format.line_spacing=1.5 if st=='Normal' else 1.1
         for a in list(f.element.rPr.rFonts.attrib):
             if 'theme' in a.lower():del f.element.rPr.rFonts.attrib[a]
-    fi=ti=0;cover=True;last='';caption=['Этапы работы','Риски при обработке заявок','Возможности систем поддержки','Функциональные требования','Условия приёмки','Выборка маршрутов API','Контроль целостности','Индексы справочников и операций','Состояние клиента','Поля журнала','Меры защиты','Уровни проверки','Итоги сценариев','Время отклика на локальном стенде']
-    for ix,c in enumerate(chunks):
-        if c.startswith('# Задание'):cover=False
-        if cover:
-            p=d.add_paragraph();p.alignment=1 if ix not in (5,6) else 2
-            p.paragraph_format.space_before=Pt({2:78,3:22,5:62,7:85}.get(ix,3))
-            r=p.add_run(c.removeprefix('# '));r.bold=ix in (2,3,4);r.font.size=Pt(17 if ix==2 else 14)
-        elif c.startswith('# '):
-            title=c[2:];p=d.add_heading(title,1);p.paragraph_format.page_break_before=True
+    fi=ti=0;last='';caption=['Этапы работы','Риски при обработке заявок','Возможности систем поддержки','Функциональные требования','Условия приёмки','Выборка маршрутов API','Контроль целостности','Индексы справочников и операций','Состояние клиента','Поля журнала','Меры защиты','Уровни проверки','Итоги сценариев','Время отклика на локальном стенде']
+    start = chunks.index('# Задание на курсовую работу')
+    add_cover(d, chunks[:start])
+    if not pages:
+        d.save(base/"Титульный лист.docx")
+    body = d.add_section()
+    body.left_margin = Cm(3)
+    body.right_margin = Cm(1.5)
+    body.header_distance = Cm(1.27)
+    body.header.is_linked_to_previous = False
+    body.footer.is_linked_to_previous = False
+    fp = body.footer.paragraphs[0]
+    fp.alignment = 1
+    field(fp, 'begin', 'PAGE')
+    field(fp, 'end')
+    for c in chunks[start:]:
+        if c.startswith('# '):
+            title=c[2:];p=d.add_heading(title,1);p.paragraph_format.page_break_before=bool(last)
             if title=='Содержание':
                 for i,t in enumerate(titles):
                     p=d.add_paragraph();f=p.paragraph_format;f.line_spacing=1.15;f.space_after=Pt(4)
